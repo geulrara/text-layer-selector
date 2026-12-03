@@ -1,14 +1,15 @@
 {
-  "name": "Text--Layer-Selector",
+  "name": "text-layer-selector",
   "version": "1.0.0",
   "description": "나의 Figma 플러그인",
   "main": "code.js",
   "scripts": {
     "build": "node build.cjs",
-    "dev": "node dev-server.cjs",
+    "dev": "node dev-server.cjs 5500",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "watch": "npm run build -- --watch"
+    "watch": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc --noEmit"
   },
   "author": "",
   "license": "",

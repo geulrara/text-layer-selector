@@ -1,44 +1,23 @@
-Below are the steps to get your plugin running. You can also find instructions at:
+# Text & Layer Selector
 
-  https://www.figma.com/plugin-docs/plugin-quickstart-guide/
+Figma에서 검색 범위를 선택하고 텍스트나 레이어 이름을 검색·변경합니다. 프레임, 그룹, 오토레이아웃, 컴포넌트도 유형별로 찾아 구조를 바꿀 수 있습니다.
 
-This plugin template uses Typescript and NPM, two standard tools in creating JavaScript applications.
+## 실행 및 빌드
 
-First, download Node.js which comes with NPM. This will allow you to install TypeScript and other
-libraries. You can find the download link here:
+1. Figma Desktop에서 `Plugins → Development → Import plugin from manifest…`를 열고 이 폴더의 `manifest.json`을 선택합니다.
+2. UI 스타일이나 로고를 수정한 뒤 `npm run build`를 실행하면 스타일과 로고가 `ui.html`에 포함됩니다.
+3. 플러그인 로직을 수정한 경우 `npm install`과 `npx tsc -p tsconfig.json`을 실행해 `code.js`를 갱신합니다.
 
-  https://nodejs.org/en/download/
+## 로컬 가이드
 
-Next, install TypeScript using the command:
+`npm run dev`를 실행한 뒤 [사용 가이드](http://127.0.0.1:5500/guide.html)를 엽니다. Windows PowerShell에서는 `npm.cmd run dev`를 사용할 수 있습니다.
 
-  npm install -g typescript
+## 공통 파일 구조
 
-Finally, in the directory of your plugin, get the latest type definitions for the plugin API by running:
+- `manifest.json`, `code.ts`, `code.js`, `ui.html` — Figma 진입점, 소스 및 실행 파일
+- `index.html`, `guide.html` — 가이드 진입점과 본문
+- `css/common.css` — 공통 색상, 글꼴, 간격, 컨트롤과 모션 토큰
+- `css/guide.css`, `css/ui.css` — 공통 가이드 레이아웃과 플러그인 전용 레이아웃
+- `build.cjs`, `dev-server.cjs` — 빌드 및 자동 새로고침을 지원하는 로컬 서버
 
-  npm install --save-dev @figma/plugin-typings
-
-If you are familiar with JavaScript, TypeScript will look very familiar. In fact, valid JavaScript code
-is already valid Typescript code.
-
-TypeScript adds type annotations to variables. This allows code editors such as Visual Studio Code
-to provide information about the Figma API while you are writing code, as well as help catch bugs
-you previously didn't notice.
-
-For more information, visit https://www.typescriptlang.org/
-
-Using TypeScript requires a compiler to convert TypeScript (code.ts) into JavaScript (code.js)
-for the browser to run.
-
-We recommend writing TypeScript code using Visual Studio code:
-
-1. Download Visual Studio Code if you haven't already: https://code.visualstudio.com/.
-2. Open this directory in Visual Studio Code.
-3. Compile TypeScript to JavaScript: Run the "Terminal > Run Build Task..." menu item,
-    then select "npm: watch". You will have to do this again every time
-    you reopen Visual Studio Code.
-
-That's it! Visual Studio Code will regenerate the JavaScript file every time you save.
-
-Open `preview.html` in a local web server to load `common.css` in both the guide and the embedded plugin UI.
-Run `node scripts/build.cjs` after editing `ui.html` or `common.css` to regenerate `dist/ui.html` for Figma.
-`npm run build` also generates this file before compiling TypeScript.
+각 플러그인은 개별 폴더에서 실행하고 배포할 수 있도록 같은 `common.css`와 `guide.css`를 포함합니다. 공통 스타일 변경 시 세 폴더에 함께 반영하세요. 가이드 모션은 시스템의 동작 줄이기 설정을 따릅니다.

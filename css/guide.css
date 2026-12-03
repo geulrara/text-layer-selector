@@ -1,0 +1,52 @@
+/* Shared guide layout and motion. Theme and control tokens live in common.css. */
+html { scroll-padding-top: 84px; }
+body { background: var(--subtle); color: var(--ink); font-size: 15px; line-height: 1.75; }
+a { color: var(--action); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 2; padding: 8px 16px; background: var(--surface); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.topbar { position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--line); background: var(--surface); }
+.topbar-inner, .layout { width: min(100% - 32px, 880px); margin-inline: auto; }
+.topbar-inner { display: flex; align-items: center; min-height: 56px; }
+.brand { width: fit-content; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.layout { padding-block: clamp(24px, 6vw, 64px); }
+.guide-intro { padding: clamp(22px, 6vw, 56px); border: 1px solid var(--line); border-radius: calc(2 * var(--card-radius)); background: linear-gradient(135deg, var(--accent-soft), var(--surface) 78%); }
+.eyebrow { margin: 0; color: var(--action); font-size: var(--text-size); font-weight: 700; }
+h1, h2, h3 { line-height: 1.35; letter-spacing: -.035em; }
+h1 { margin: 10px 0; font-size: clamp(1.75rem, 5vw, 3.6rem); text-wrap: balance; }
+h2 { display: flex; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-4); font-size: clamp(1.35rem, 3vw, 2rem); }
+h3 { margin-block: 18px 6px; font-size: 1.15rem; }
+.guide-intro p:last-child { max-width: 56ch; margin-bottom: 0; color: var(--muted); }
+.contents { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: 20px; }
+.contents a { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface); color: var(--action); text-decoration: none; font-weight: 650; transition: background-color var(--motion-fast); }
+.contents a:hover { background: var(--accent-soft); }
+.guide-section { margin-block: var(--space-4); padding: clamp(16px, 4vw, 32px); border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); }
+.guide-section:target { border-color: var(--accent); }
+.step-number { flex: none; color: var(--action); font-size: var(--text-size); font-variant-numeric: tabular-nums; }
+.guide-section :where(p, li, dd) { color: var(--muted); overflow-wrap: anywhere; }
+.guide-section strong { color: var(--ink); }
+.guide-section :where(ol, ul) { padding-inline-start: 22px; }
+.guide-section li + li { margin-top: var(--space-1); }
+.callout, .source-example { padding: var(--space-3) var(--space-4); border-inline-start: 3px solid var(--action); border-radius: var(--control-radius); background: var(--accent-soft); }
+.callout p { margin-block: 4px 0; }
+.settings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--space-2); }
+.settings dt { font-weight: 700; }
+.settings dd { margin: 0; }
+.examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: var(--space-3); }
+.example { min-width: 0; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--subtle); }
+.example-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
+.example-code { overflow: auto; margin: 0; padding: var(--space-3); font-size: 12px; }
+.keyboard { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; overflow-wrap: anywhere; }
+.keyboard caption { text-align: left; font-weight: 700; }
+.keyboard :is(th, td) { padding: var(--space-2); border-bottom: 1px solid var(--line); }
+kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); }
+details { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 650; }
+.guide-footer { padding-block: var(--space-3); text-align: right; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .guide-intro, .contents { animation: guide-enter var(--motion-enter) var(--motion-ease) both; }
+  .contents { animation-delay: 80ms; }
+  .guide-section:first-of-type { animation: guide-enter var(--motion-enter) var(--motion-ease) 160ms both; }
+}
+@keyframes guide-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }

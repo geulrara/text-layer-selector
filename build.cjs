@@ -29,16 +29,15 @@ const inlineStyles = ['css/common.css', 'css/ui.css']
 if (!inlineStyleMarker.test(ui)) {
   throw new Error('ui.html must include the plugin-inline-styles marker.');
 }
-ui = ui.replace(inlineStyleMarker, `<style id="plugin-inline-styles">${inlineStyles}</style>`);
+ui = ui.replace(inlineStyleMarker, () => `<style id="plugin-inline-styles">${inlineStyles}</style>`);
 
-if (!inlineLogoMarker.test(ui)) {
-  throw new Error('ui.html must include the plugin-brand-logo marker.');
+if (inlineLogoMarker.test(ui)) {
+  const inlineLogo = read('img/logo.svg').trim().replace(/^<svg\b/, '<svg class="brand__mark" aria-hidden="true"');
+  ui = ui.replace(inlineLogoMarker, (_match, start, end) => {
+    const indentedLogo = inlineLogo.split(/\r?\n/).map(line => `        ${line}`).join(lineEnding);
+    return [start, indentedLogo, `        ${end}`].join(lineEnding);
+  });
 }
-const inlineLogo = read('img/logo.svg').trim().replace(/^<svg\b/, '<svg class="brand__mark" aria-hidden="true"');
-ui = ui.replace(inlineLogoMarker, (_match, start, end) => {
-  const indentedLogo = inlineLogo.split(/\r?\n/).map(line => `        ${line}`).join(lineEnding);
-  return [start, indentedLogo, `        ${end}`].join(lineEnding);
-});
 if (ui !== sourceUi) {
   fs.writeFileSync(path.join(root, 'ui.html'), ui, 'utf8');
 }
@@ -51,8 +50,4 @@ if (!fs.existsSync(path.join(root, 'code.js'))) {
   throw new Error('code.js is required by manifest.json.');
 }
 
-if (fs.existsSync(path.join(root, 'dist'))) {
-  throw new Error('dist/ must not exist in the direct-ui build layout.');
-}
-
-console.log('Build complete. CSS and the brand logo were inlined into ui.html; no dist/ output is generated.');
+console.log('Build complete. Plugin assets were inlined into ui.html.');

@@ -1,72 +1,108 @@
-const http = require('node:http');
 const fs = require('node:fs');
+const http = require('node:http');
 const path = require('node:path');
+const { randomUUID } = require('node:crypto');
 
-const root = path.resolve(__dirname);
-const port = Number(process.env.PORT || 5500);
+const pages = new Set(['index.html', 'guide.html', 'ui.html']);
+const styles = new Set(['common.css', 'ui.css', 'guide.css']);
+const port = Number(process.env.PORT || process.argv[2] || 5000);
+const logoPath = 'img/logo.svg';
+const contentTypes = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml' };
 const clients = new Set();
-const mimeTypes = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml'
-};
-const liveReloadScript = `<script>(function(){const source=new EventSource('/__livereload');source.onmessage=function(){location.reload()};source.onerror=function(){source.close()}})();</script>`;
+const session = randomUUID();
+let revision = 0;
+let reloadTimer;
 
-function isInsideRoot(filePath) {
-  return filePath === root || filePath.startsWith(root + path.sep);
-}
-
-function sendReload() {
-  for (const response of clients) response.write('data: reload\n\n');
-}
-
-const server = http.createServer((request, response) => {
-  const requestPath = decodeURIComponent((request.url || '/').split('?')[0]);
-  if (requestPath === '/__livereload') {
-    response.writeHead(200, {
-      'Content-Type': 'text/event-stream; charset=utf-8',
-      'Cache-Control': 'no-cache',
-      Connection: 'keep-alive'
+const reloadScript = `
+  (() => {
+    if (self !== top) return;
+    const loadedVersion = document.currentScript.dataset.version;
+    const events = new EventSource('/__reload');
+    events.addEventListener('message', event => {
+      if (event.data === loadedVersion) return;
+      events.close();
+      location.reload();
     });
-    response.write(': connected\n\n');
+  })();
+`;
+
+const version = () => session + ':' + revision;
+const reloadEvent = () => 'data: ' + version() + '\n\n';
+
+function scheduleReload() {
+  clearTimeout(reloadTimer);
+  reloadTimer = setTimeout(() => {
+    revision++;
+    for (const client of clients) client.write(reloadEvent());
+  }, 100);
+}
+
+const server = http.createServer(async (request, response) => {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    response.writeHead(405, { Allow: 'GET, HEAD' }).end();
+    return;
+  }
+
+  const pathname = request.url.split('?')[0];
+  if (pathname === '/__reload' && request.method === 'GET') {
+    response.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+    });
     clients.add(response);
-    request.on('close', () => clients.delete(response));
+    response.on('close', () => clients.delete(response));
+    response.write('retry: 1000\n' + reloadEvent());
     return;
   }
 
-  const relativePath = requestPath === '/' ? '/preview.html' : requestPath;
-  const filePath = path.resolve(root, `.${relativePath}`);
-  if (!isInsideRoot(filePath) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    response.writeHead(404);
-    response.end('Not found');
+  const file = pathname === '/' ? 'guide.html' : pathname.slice(1);
+  const isPage = pages.has(file);
+  const isStyle = file.startsWith('css/') && styles.has(file.slice(4));
+  if (!isPage && !isStyle && file !== logoPath) {
+    response.writeHead(404).end();
     return;
   }
 
-  const extension = path.extname(filePath).toLowerCase();
+  // 읽기 도중 저장이 발생하면 페이지가 연결되는 즉시 최신 버전으로 갱신합니다.
+  const loadedVersion = version();
+  let content;
+  try {
+    content = await fs.promises.readFile(path.join(__dirname, file), 'utf8');
+  } catch (error) {
+    response.writeHead(error.code === 'ENOENT' ? 404 : 500).end();
+    return;
+  }
+
+  if (isPage) {
+    const script = '<script data-version="' + loadedVersion + '">' + reloadScript + '</script>';
+    content = content.replace(/<\/body>(?=\s*<\/html>\s*$)/i, () => script + '\n</body>');
+  }
+
   response.writeHead(200, {
-    'Content-Type': mimeTypes[extension] || 'application/octet-stream',
-    'Cache-Control': 'no-store'
+    'Content-Type': contentTypes[path.extname(file)] + '; charset=utf-8',
+    'Content-Length': Buffer.byteLength(content),
+    'Cache-Control': 'no-store',
   });
-  if (extension !== '.html') {
-    fs.createReadStream(filePath).pipe(response);
-    return;
-  }
-
-  const html = fs.readFileSync(filePath, 'utf8');
-  response.end(html.replace('</body>', `${liveReloadScript}</body>`));
+  response.end(request.method === 'HEAD' ? undefined : content);
 });
 
-let reloadTimer;
-fs.watch(root, { recursive: true }, (eventType, filename) => {
-  if (!filename || filename.includes('node_modules')) return;
-  if (!/\.(html|css|js|cjs)$/i.test(filename)) return;
-  clearTimeout(reloadTimer);
-  reloadTimer = setTimeout(sendReload, 80);
+server.on('error', error => {
+  console.error(error.message);
+  process.exitCode = 1;
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`Live server running at http://127.0.0.1:${port}/`);
-  console.log('Watching HTML, CSS, JS, and CJS files for changes.');
+  fs.watch(__dirname, (_, file) => {
+    if (!file || pages.has(file)) scheduleReload();
+  });
+  fs.watch(path.join(__dirname, 'css'), (_, file) => {
+    if (!file || styles.has(file)) scheduleReload();
+  });
+  if (fs.existsSync(path.join(__dirname, 'img'))) {
+    fs.watch(path.join(__dirname, 'img'), (_, file) => {
+      if (!file || file === 'logo.svg') scheduleReload();
+    });
+  }
+  console.log('http://127.0.0.1:' + server.address().port + '/ui.html');
+  console.log('http://127.0.0.1:' + server.address().port + '/guide.html');
 });

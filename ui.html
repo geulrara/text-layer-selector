@@ -7,15 +7,24 @@
   <link rel="stylesheet" href="./css/common.css" />
   <link rel="stylesheet" href="./css/ui.css" />
   <style id="plugin-inline-styles">:root {
-  --ink: #333;
-  --muted: #6b6b6b;
-  --line: #e5e5e5;
+  --ink: #182737;
+  --muted: #536477;
+  --line: #dce5ee;
   --surface: #fff;
-  --soft: #f5f5f5;
-  --subtle: #f7f7f7;
+  --soft: #f0f5fa;
+  --subtle: #f7f9fc;
   --accent: #0d99ff;
-  --action: #0876c9;
-  --action-hover: #065f9f;
+  --action: #0969aa;
+  --action-hover: #075488;
+  --accent-soft: #e9f4ff;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --card-radius: 12px;
+  --motion-fast: 160ms;
+  --motion-enter: 360ms;
+  --motion-ease: cubic-bezier(.2, .7, .2, 1);
   --text-size: 12px;
   --text-small: 11px;
   --text-caption: 10px;
@@ -47,7 +56,7 @@ input[type="checkbox"] {
     border: 1px solid var(--figma-color-border-strong, #777);
     border-radius: 4px;
     background-color: var(--figma-color-bg, var(--surface));
-    color: var(--surface);
+    color: #fff;
     cursor: pointer;
   }
 
@@ -97,6 +106,7 @@ input[type="checkbox"] {
 }
 
 .form-control, .control-button {
+  transition: background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast);
   min-width: 0;
   max-width: 100%;
   border: 1px solid var(--figma-color-border, #ddd);
