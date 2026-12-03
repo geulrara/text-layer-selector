@@ -6,8 +6,9 @@ const { randomUUID } = require('node:crypto');
 const pages = new Set(['index.html', 'guide.html', 'ui.html']);
 const styles = new Set(['common.css', 'ui.css', 'guide.css']);
 const port = Number(process.env.PORT || process.argv[2] || 5000);
+const guideScript = 'js/guide.js';
 const logoPath = 'img/logo.svg';
-const contentTypes = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml' };
+const contentTypes = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.js': 'text/javascript' };
 const clients = new Set();
 const session = randomUUID();
 let revision = 0;
@@ -58,7 +59,7 @@ const server = http.createServer(async (request, response) => {
   const file = pathname === '/' ? 'guide.html' : pathname.slice(1);
   const isPage = pages.has(file);
   const isStyle = file.startsWith('css/') && styles.has(file.slice(4));
-  if (!isPage && !isStyle && file !== logoPath) {
+  if (!isPage && !isStyle && file !== logoPath && file !== guideScript) {
     response.writeHead(404).end();
     return;
   }
@@ -97,6 +98,9 @@ server.listen(port, '127.0.0.1', () => {
   });
   fs.watch(path.join(__dirname, 'css'), (_, file) => {
     if (!file || styles.has(file)) scheduleReload();
+  });
+  fs.watch(path.join(__dirname, 'js'), (_, file) => {
+    if (!file || file === 'guide.js') scheduleReload();
   });
   if (fs.existsSync(path.join(__dirname, 'img'))) {
     fs.watch(path.join(__dirname, 'img'), (_, file) => {

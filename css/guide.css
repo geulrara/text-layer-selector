@@ -1,11 +1,11 @@
 /* Shared guide layout and motion. Theme and control tokens live in common.css. */
-html { scroll-padding-top: 84px; }
+html { scroll-padding-top: calc(var(--contents-height, 96px) + 12px); }
 body { background: var(--subtle); color: var(--ink); font-size: 15px; line-height: 1.75; }
 a { color: var(--action); }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
-.skip { position: fixed; top: 8px; left: 8px; z-index: 2; padding: 8px 16px; background: var(--surface); transform: translateY(-200%); }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 4; padding: 8px 16px; background: var(--surface); transform: translateY(-200%); }
 .skip:focus { transform: none; }
-.topbar { position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--line); background: var(--surface); }
+.topbar { border-bottom: 1px solid var(--line); background: var(--surface); }
 .topbar-inner, .layout { width: min(100% - 32px, 880px); margin-inline: auto; }
 .topbar-inner { display: flex; align-items: center; min-height: 56px; }
 .brand { width: fit-content; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
@@ -17,7 +17,8 @@ h1 { margin: 10px 0; font-size: clamp(1.75rem, 5vw, 3.6rem); text-wrap: balance;
 h2 { display: flex; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-4); font-size: clamp(1.35rem, 3vw, 2rem); }
 h3 { margin-block: 18px 6px; font-size: 1.15rem; }
 .guide-intro p:last-child { max-width: 56ch; margin-bottom: 0; color: var(--muted); }
-.contents { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: 20px; }
+.contents-start { margin-top: 20px; }
+.contents { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: 0 20px; padding-block: var(--space-2); border-bottom: 1px solid var(--line); background: var(--subtle); }
 .contents a { min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface); color: var(--action); text-decoration: none; font-weight: 650; transition: background-color var(--motion-fast); }
 .contents a:hover { background: var(--accent-soft); }
 .guide-section { margin-block: var(--space-4); padding: clamp(16px, 4vw, 32px); border: 1px solid var(--line); border-radius: var(--card-radius); background: var(--surface); }
@@ -42,11 +43,25 @@ h3 { margin-block: 18px 6px; font-size: 1.15rem; }
 kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); }
 details { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
 summary { cursor: pointer; font-weight: 650; }
-.guide-footer { padding-block: var(--space-3); text-align: right; }
+.guide-footer { padding: var(--space-3) 0 56px; color: var(--muted); text-align: center; font-size: 13px; }
+.back-to-top {
+  position: fixed;
+  z-index: 3;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--action);
+  color: #fff;
+  text-decoration: none;
+  font-size: 22px;
+}
+.back-to-top:is(:hover, :focus-visible) { background: var(--action-hover); }
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .guide-intro, .contents { animation: guide-enter var(--motion-enter) var(--motion-ease) both; }
-  .contents { animation-delay: 80ms; }
+  .guide-intro { animation: guide-enter var(--motion-enter) var(--motion-ease) both; }
   .guide-section:first-of-type { animation: guide-enter var(--motion-enter) var(--motion-ease) 160ms both; }
 }
 @keyframes guide-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
