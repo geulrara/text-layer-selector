@@ -13,7 +13,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--action); outli
 .layout > .brand__mark { display: block; width: auto; height: 22px; margin: 22px auto 0; }
 .guide-contact { flex: none; display: inline-flex; align-items: center; }
 .brand { width: fit-content; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
-.layout { padding-block: clamp(24px, 6vw, 64px); }
+.layout { padding-block: clamp(24px, 6vw, 44px); }
 .guide-intro { text-align: left; }
 .eyebrow { margin: 0; color: var(--action); font-size: var(--text-size); font-weight: 700; }
 h1, h2, h3 { line-height: 1.35; letter-spacing: -.035em; }
@@ -41,13 +41,14 @@ h3 { margin-block: 18px 6px; font-size: 1.15rem; }
 .settings dd { margin: 0; }
 .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: var(--space-3); }
 .example { min-width: 0; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--subtle); }
-.example span { margin-right: 8px; }
+.example span { margin: 0 8px; font-size: 13px; font-weight: bold; }
 .example-header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
 .example-code { overflow: auto; margin: 0; padding: var(--space-3); font-size: 12px; }
 .keyboard { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; overflow-wrap: anywhere; }
 .keyboard caption { text-align: left; font-weight: 700; }
 .keyboard :is(th, td) { padding: var(--space-2); border-bottom: 1px solid var(--line); }
-kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); }
+kbd, code { font-family: ui-monospace; font-size: 12px; }
+kbd { padding: 2px 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); }
 details { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
 summary { cursor: pointer; font-weight: 650; }
 .guide-footer { padding: var(--space-3) 0; color: var(--muted); text-align: center; font-size: 13px; }
