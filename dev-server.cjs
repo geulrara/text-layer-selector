@@ -7,8 +7,8 @@ const pages = new Set(['index.html', 'guide.html', 'ui.html']);
 const styles = new Set(['common.css', 'ui.css', 'guide.css']);
 const port = Number(process.env.PORT || process.argv[2] || 5000);
 const guideScript = 'js/guide.js';
-const logoPath = 'img/logo.svg';
-const contentTypes = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.js': 'text/javascript' };
+const images = new Set(['img/logo.svg', 'img/logo_symbol.png']);
+const contentTypes = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.js': 'text/javascript' };
 const clients = new Set();
 const session = randomUUID();
 let revision = 0;
@@ -59,7 +59,7 @@ const server = http.createServer(async (request, response) => {
   const file = pathname === '/' ? 'guide.html' : pathname.slice(1);
   const isPage = pages.has(file);
   const isStyle = file.startsWith('css/') && styles.has(file.slice(4));
-  if (!isPage && !isStyle && file !== logoPath && file !== guideScript) {
+  if (!isPage && !isStyle && !images.has(file) && file !== guideScript) {
     response.writeHead(404).end();
     return;
   }
@@ -68,7 +68,7 @@ const server = http.createServer(async (request, response) => {
   const loadedVersion = version();
   let content;
   try {
-    content = await fs.promises.readFile(path.join(__dirname, file), 'utf8');
+    content = await fs.promises.readFile(path.join(__dirname, file), images.has(file) ? undefined : 'utf8');
   } catch (error) {
     response.writeHead(error.code === 'ENOENT' ? 404 : 500).end();
     return;
@@ -80,7 +80,7 @@ const server = http.createServer(async (request, response) => {
   }
 
   response.writeHead(200, {
-    'Content-Type': contentTypes[path.extname(file)] + '; charset=utf-8',
+    'Content-Type': contentTypes[path.extname(file)] + (images.has(file) ? '' : '; charset=utf-8'),
     'Content-Length': Buffer.byteLength(content),
     'Cache-Control': 'no-store',
   });
@@ -104,7 +104,7 @@ server.listen(port, '127.0.0.1', () => {
   });
   if (fs.existsSync(path.join(__dirname, 'img'))) {
     fs.watch(path.join(__dirname, 'img'), (_, file) => {
-      if (!file || file === 'logo.svg') scheduleReload();
+      if (!file || images.has('img/' + file)) scheduleReload();
     });
   }
   console.log('http://127.0.0.1:' + server.address().port + '/ui.html');
