@@ -1,12 +1,12 @@
 /* Shared guide layout and motion. Theme and control tokens live in common.css. */
-html { scroll-padding-top: calc(var(--contents-height, 96px) + 12px); }
+html { --guide-width: 880px; scroll-padding-top: calc(var(--contents-height, 96px) + 12px); }
 body { background: var(--subtle); color: var(--ink); font-size: 15px; line-height: 1.75; }
 a { color: var(--action); }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
 .skip { position: fixed; top: 8px; left: 8px; z-index: 4; padding: 8px 16px; background: var(--surface); transform: translateY(-200%); }
 .skip:focus { transform: none; }
 .topbar { border-bottom: 1px solid var(--line); background: var(--surface); }
-.topbar-inner, .layout { width: min(100% - 32px, 880px); margin-inline: auto; }
+.topbar-inner, .layout { width: min(100% - 32px, var(--guide-width)); margin-inline: auto; }
 .topbar-inner { display: flex; align-items: center; min-height: 56px; }
 .brand { width: fit-content; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
 .layout { padding-block: clamp(24px, 6vw, 64px); }
@@ -47,8 +47,8 @@ summary { cursor: pointer; font-weight: 650; }
 .back-to-top {
   position: fixed;
   z-index: 3;
-  inset-inline-end: max(16px, env(safe-area-inset-right));
-  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  inset-inline-end: max(44px, env(safe-area-inset-right), calc((100% - var(--guide-width)) / 2 - 88px));
+  inset-block-end: max(44px, env(safe-area-inset-bottom));
   display: grid;
   place-items: center;
   width: 44px;
