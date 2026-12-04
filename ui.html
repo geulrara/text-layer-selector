@@ -30,9 +30,7 @@
   --text-size: 12px;
   --text-small: 11px;
   --text-caption: 10px;
-  --tab-height: 28px;
-  --field-height: 32px;
-  --button-height: 34px;
+  --control-height: 34px;
   --control-radius: 6px;
   font: var(--text-size)/1.5 Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
 }
@@ -131,7 +129,7 @@ input[type="checkbox"] {
 
 :is(input, select).form-control {
   width: 100%;
-  height: var(--field-height);
+  height: var(--control-height);
   padding-inline: 9px;
 }
 
@@ -191,7 +189,7 @@ textarea.form-control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--button-height);
+  height: var(--control-height);
   padding: 0 13px;
   font-weight: 650;
 }
@@ -216,7 +214,7 @@ textarea.form-control {
 .segment-item {
   display: grid;
   place-items: center;
-  min-height: var(--tab-height);
+  height: var(--control-height);
   padding: 4px 8px;
   border: 0;
   border-radius: 5px;
@@ -248,7 +246,7 @@ textarea.form-control {
   .shortcut {flex: 0 0 auto; margin: 0; text-align: right; color: var(--figma-color-text-tertiary, #888); font-size: var(--text-caption); line-height: var(--line-tight); white-space: nowrap;}
   .header__actions {display: flex; align-items: center; gap: 8px; flex-shrink: 0;}
   .header__version {font-size: 10px; color: var(--figma-color-text-tertiary, #999); white-space: nowrap;}
-  .help-trigger, .help-dialog__close {display: grid; place-items: center; flex: 0 0 var(--tab-height); width: var(--tab-height); min-height: var(--tab-height); color: var(--figma-color-text-secondary, var(--muted));}
+  .help-trigger, .help-dialog__close {display: grid; place-items: center; flex: 0 0 var(--control-height); width: var(--control-height); height: var(--control-height); color: var(--figma-color-text-secondary, var(--muted));}
   .help-trigger {padding: 5px; border-radius: 5px;}
   .help-trigger:hover {color: var(--accent);}
   .help-trigger svg {width: 17px; height: 17px; fill: none; stroke: currentcolor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8;}
@@ -279,7 +277,7 @@ textarea.form-control {
   .section:first-of-type {border-top: 0; padding-top: 0;}
   .section h2 {color:var(--figma-color-text-secondary, var(--muted));}
   .mode-tabs {display: grid; flex-shrink: 0; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0 16px; border-bottom: 1px solid var(--figma-color-border, #ddd);}
-  .mode-tabs__item {height: 38px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--figma-color-text-secondary, var(--muted)); font-weight: 600;}
+  .mode-tabs__item {height: var(--control-height); border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--figma-color-text-secondary, var(--muted)); font-weight: 600;}
   .mode-tabs__item--active {border-bottom-color: var(--accent); color: var(--figma-color-text, #222);}
   .mode-tabs__item:focus-visible {outline: 2px solid var(--accent); outline-offset: -2px;}
   .tab-panel[hidden] {display: none;}
@@ -317,7 +315,7 @@ textarea.form-control {
   .action-group {min-width: 0; margin: 10px 0 0; padding: 0; border: 0;}
   .action-group__legend {display: block; width: 100%;}
   .sub-label {margin: 12px 0 6px; color: var(--figma-color-text-secondary, var(--muted)); font-size: var(--text-small); font-weight: 600; line-height: var(--line-tight);}
-  /* 입력 */ .tab-panel .control-button {width: 100%; padding-block: 7px;}
+  /* 입력 */ .tab-panel .control-button {width: 100%; line-height: var(--line-tight);}
   /* 푸터 */ .footer {flex-shrink:0;margin:0;padding:10px 16px;border-top:1px solid var(--figma-color-border, var(--line));background:var(--figma-color-bg, var(--surface));}
   .creator-meta {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--figma-color-text-secondary, var(--muted));font-size:11px;line-height:1.5;text-align:center;overflow-wrap:anywhere;}
   .content {display: flex; flex: 1; flex-direction: column; gap: 16px; min-height: 0; padding: 16px; overflow-y: auto; overscroll-behavior-y: contain;}

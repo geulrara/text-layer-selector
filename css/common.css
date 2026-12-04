@@ -20,9 +20,7 @@
   --text-size: 12px;
   --text-small: 11px;
   --text-caption: 10px;
-  --tab-height: 28px;
-  --field-height: 32px;
-  --button-height: 34px;
+  --control-height: 34px;
   --control-radius: 6px;
   font: var(--text-size)/1.5 Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
 }
@@ -121,7 +119,7 @@ input[type="checkbox"] {
 
 :is(input, select).form-control {
   width: 100%;
-  height: var(--field-height);
+  height: var(--control-height);
   padding-inline: 9px;
 }
 
@@ -181,7 +179,7 @@ textarea.form-control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--button-height);
+  height: var(--control-height);
   padding: 0 13px;
   font-weight: 650;
 }
@@ -206,7 +204,7 @@ textarea.form-control {
 .segment-item {
   display: grid;
   place-items: center;
-  min-height: var(--tab-height);
+  height: var(--control-height);
   padding: 4px 8px;
   border: 0;
   border-radius: 5px;
