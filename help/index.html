@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Text &amp; Layer Selector 도움말</title>
   <style>
-    :root { color-scheme: light dark; font: 12px/1.5 Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif; }
+    :root { --accent: #0d99ff; color-scheme: light dark; font: 12px/1.5 Inter, Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--figma-color-bg-secondary, #f7f9fc); color: var(--figma-color-text, #182737); }
     main { padding: 14px; }
@@ -13,7 +13,7 @@
     section + section { margin-top: 10px; }
     section:first-child { border-color: var(--figma-color-border-selected, #b8dcff); background: var(--figma-color-bg-selected-secondary, #edf7ff); }
     h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font-size: 12px; font-weight: 650; line-height: 1.4; }
-    h2::before { width: 3px; height: 12px; border-radius: 2px; background: #0d99ff; content: ""; }
+    h2::before { width: 3px; height: 12px; border-radius: 2px; background: var(--accent); content: ""; }
     ul { display: grid; gap: 9px; margin: 0; padding-left: 16px; color: var(--figma-color-text-secondary, #536477); font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
     li::marker { color: var(--figma-color-text-tertiary, #aaa); font-size: 9px; }
     section:first-child ul { padding-left: 0; list-style: none; }
@@ -21,7 +21,7 @@
     p { margin: 0 0 12px; color: var(--figma-color-text-secondary, #536477); font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
     .contact-group { display: flex; flex-wrap: wrap; gap: 8px; }
     a { display: inline-flex; min-height: 34px; align-items: center; justify-content: center; padding: 0 13px; border: 1px solid var(--figma-color-border, #ddd); border-radius: 6px; color: var(--figma-color-text, #182737); font-size: 12px; font-weight: 650; text-decoration: none; }
-    a.primary { border-color: #0969aa; background: #0969aa; color: #fff; }
+    a.primary { border-color: var(--accent); background: var(--accent); color: #182737; }
     kbd { padding: 1px 4px; border: 1px solid var(--figma-color-border, #e6e6e6); border-radius: 4px; background: var(--figma-color-bg-secondary, #f0f5fa); color: var(--figma-color-text-secondary, #536477); font: inherit; }
   </style>
 </head>
