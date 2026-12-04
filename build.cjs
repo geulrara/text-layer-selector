@@ -3,8 +3,8 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname);
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
-const inlineStyleMarker = /<style id="plugin-inline-styles">[\s\S]*?<\/style>/i;
 const inlineLogoMarker = /(<!-- plugin-brand-logo -->)[\s\S]*?(<!-- \/plugin-brand-logo -->)/;
+const escapeAttribute = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const manifest = JSON.parse(read('manifest.json'));
 const sourceUi = read('ui.html');
@@ -15,21 +15,30 @@ if (manifest.ui !== 'ui.html') {
   throw new Error('manifest.json must point directly to ui.html.');
 }
 
-for (const stylesheet of ['css/common.css', 'css/ui.css']) {
+const stylesheets = ['css/common.css', 'css/ui.css'];
+const stylesheetLinks = [];
+const inlineStyles = [];
+for (const stylesheet of stylesheets) {
   const href = stylesheet.replace('.', '\\.' );
   const link = new RegExp(`<link\\b[^>]*\\bhref=["'](?:\\./)?${href}["'][^>]*>`, 'i');
-  if (!link.test(ui)) {
-    throw new Error(`ui.html must link ${stylesheet}.`);
+  stylesheetLinks.push(link);
+  inlineStyles.push(read(stylesheet).trimEnd());
+}
+if (stylesheetLinks.every(link => link.test(ui))) {
+  for (let index = 0; index < stylesheetLinks.length; index += 1) {
+    ui = ui.replace(stylesheetLinks[index], () => `<style>\n${inlineStyles[index]}\n</style>`);
   }
+} else if (stylesheetLinks.some(link => link.test(ui)) || !inlineStyles.every(styles => ui.includes(styles))) {
+  throw new Error('ui.html must link both stylesheets or contain their bundled styles.');
 }
 
-const inlineStyles = ['css/common.css', 'css/ui.css']
-  .map(stylesheet => read(stylesheet))
-  .join(lineEnding);
-if (!inlineStyleMarker.test(ui)) {
-  throw new Error('ui.html must include the plugin-inline-styles marker.');
+const helpPage = read('help/index.html');
+const helpFrame = /<iframe\b[^>]*\bsrc=["']help\/index\.html["'][^>]*><\/iframe>/i;
+if (helpFrame.test(ui)) {
+  ui = ui.replace(helpFrame, frame => frame.replace(/\bsrc=(["'])help\/index\.html\1/i, `srcdoc="${escapeAttribute(helpPage)}"`));
+} else if (!/<iframe\b[^>]*\bsrcdoc=/.test(ui)) {
+  throw new Error('ui.html must reference help/index.html.');
 }
-ui = ui.replace(inlineStyleMarker, () => `<style id="plugin-inline-styles">${inlineStyles}</style>`);
 
 if (inlineLogoMarker.test(ui)) {
   const inlineLogo = read('img/logo.svg').trim().replace(/^<svg\b/, '<svg class="brand__mark" aria-hidden="true"');
@@ -42,7 +51,7 @@ if (ui !== sourceUi) {
   fs.writeFileSync(path.join(root, 'ui.html'), ui, 'utf8');
 }
 
-if (!ui.includes(inlineStyles)) {
+if (!inlineStyles.every(styles => ui.includes(styles))) {
   throw new Error('ui.html must contain the inlined plugin styles.');
 }
 

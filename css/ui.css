@@ -12,27 +12,16 @@
   .help-trigger {padding: 5px; border-radius: 5px;}
   .help-trigger:hover {color: var(--accent);}
   .help-trigger svg {width: 17px; height: 17px; fill: none; stroke: currentcolor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8;}
-  .help-dialog {width: min(420px, calc(100% - 24px)); max-height: min(640px, calc(100vh - 32px)); max-height: min(640px, calc(100dvh - 32px)); padding: 0; overflow: hidden; border: 1px solid var(--figma-color-border, #ddd); border-radius: 12px; background: var(--figma-color-bg, var(--surface)); color: var(--figma-color-text, var(--ink)); box-shadow: 0 20px 64px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.08);}
+  .help-dialog {width: min(420px, calc(100% - 24px)); height: min(640px, calc(100vh - 32px)); height: min(640px, calc(100dvh - 32px)); max-height: min(640px, calc(100dvh - 32px)); padding: 0; overflow: hidden; border: 1px solid var(--figma-color-border, #ddd); border-radius: 12px; background: var(--figma-color-bg, var(--surface)); color: var(--figma-color-text, var(--ink)); box-shadow: 0 20px 64px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.08);}
   .help-dialog[open] {display: flex; flex-direction: column;}
   .help-dialog::backdrop {background: rgba(15, 23, 42, 0.48);}
   .help-dialog__header {display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; padding: 14px 16px; border-bottom: 1px solid var(--figma-color-border, var(--line)); background: var(--figma-color-bg, var(--surface));}
   .help-dialog__heading {display: flex; align-items: center; gap: 9px; min-width: 0;}
   .help-dialog__icon {display: grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 8px; background: var(--figma-color-bg-selected-secondary, #edf7ff); color: var(--accent); font-size: 15px; font-weight: 650;}
   .help-dialog__title {margin: 0; font-size: 14px; font-weight: 650; line-height: 1.4;}
-  .help-dialog__body {min-height: 0; padding: 14px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; background: var(--figma-color-bg-secondary, var(--subtle));}
-  .help-dialog__section {padding: 14px; border: 1px solid var(--figma-color-border, var(--line)); border-radius: 8px; background: var(--figma-color-bg, var(--surface));}
-  .help-dialog__section + .help-dialog__section {margin-top: 10px;}
-  .help-dialog__section:first-child {border-color: var(--figma-color-border-selected, #b8dcff); background: var(--figma-color-bg-selected-secondary, #edf7ff);}
-  .help-dialog__section h3 {display: flex; align-items: center; gap: 7px; margin: 0 0 10px; color: var(--figma-color-text, var(--ink)); font-size: 12px; font-weight: 650; line-height: 1.4;}
-  .help-dialog__section h3::before {content: ''; width: 3px; height: 12px; border-radius: 2px; background: var(--accent);}
-  .help-dialog__list {display: grid; gap: 9px; margin: 0; padding-left: 16px; color: var(--figma-color-text-secondary, var(--muted)); font-size: 11px; line-height: 1.7; overflow-wrap: anywhere;}
-  .help-dialog__list li::marker {color: var(--figma-color-text-tertiary, #aaa); font-size: 9px;}
-  .help-dialog__list strong {color: var(--figma-color-text, var(--ink)); font-weight: 600;}
-  .help-dialog__section:first-child .help-dialog__list {list-style: none; padding-left: 0;}
-  .help-dialog kbd {display: inline-block; margin: 1px 0; font-size: 10px; line-height: 1.5;}
   .help-dialog__close {padding: 0; border-color: transparent; font-size: 20px; font-weight: 400; line-height: 1;}
   .help-dialog__close:hover {border-color: var(--figma-color-border, #ddd);}
-  kbd {padding: 1px 4px; border: 1px solid var(--figma-color-border, #e6e6e6); border-radius: 4px; background: var(--figma-color-bg-secondary, var(--soft)); color: var(--figma-color-text-secondary, var(--muted)); font-family: inherit; font-size: inherit;}
+  .help-frame {display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: var(--figma-color-bg-secondary, var(--subtle));}
   h1 {margin:0;font-size:13px;line-height:1.3;font-weight:650;letter-spacing:0;}
   .description {max-width: 62ch; margin: 6px 0 0; color: var(--figma-color-text-secondary, var(--muted)); font-size: var(--text-size);}
   /* 선택 현황 카드 */ .selection-card {display:flex;align-items:center;gap:10px;min-height:56px;padding:10px;margin:0;border:1px solid var(--figma-color-border, var(--line));border-radius:7px;background:var(--figma-color-bg-secondary, var(--soft));}
@@ -95,7 +84,6 @@
   .content:focus-visible {outline: 2px solid var(--accent); outline-offset: -2px;}
   .content > * {flex-shrink: 0;}
   .brand {min-width: 0;}
-  .brand h1 {overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
   @media (max-width: 340px) {
     .text-replacement-pair, .structure-conversion-pair {grid-template-columns: minmax(0, 1fr);}
     .text-replacement-pair__arrow, .structure-conversion-pair__arrow {display: none;}
