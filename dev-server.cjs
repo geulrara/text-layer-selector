@@ -3,7 +3,7 @@ const http = require('node:http');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 
-const pages = new Set(['index.html', 'guide.html', 'ui.html']);
+const pages = new Set(['index.html', 'guide/index.html', 'history.html', 'ui.html']);
 const styles = new Set(['common.css', 'ui.css', 'guide.css']);
 const port = Number(process.env.PORT || process.argv[2] || 5000);
 const guideScript = 'js/guide.js';
@@ -56,7 +56,12 @@ const server = http.createServer(async (request, response) => {
     return;
   }
 
-  const file = pathname === '/' ? 'guide.html' : pathname.slice(1);
+  if (pathname === '/guide' || pathname === '/guide.html') {
+    response.writeHead(308, { Location: '/guide/' }).end();
+    return;
+  }
+
+  const file = pathname === '/' ? 'index.html' : pathname === '/guide/' ? 'guide/index.html' : pathname.slice(1);
   const isPage = pages.has(file);
   const isStyle = file.startsWith('css/') && styles.has(file.slice(4));
   if (!isPage && !isStyle && !images.has(file) && file !== guideScript) {
@@ -96,6 +101,9 @@ server.listen(port, '127.0.0.1', () => {
   fs.watch(__dirname, (_, file) => {
     if (!file || pages.has(file)) scheduleReload();
   });
+  fs.watch(path.join(__dirname, 'guide'), (_, file) => {
+    if (!file || file === 'index.html') scheduleReload();
+  });
   fs.watch(path.join(__dirname, 'css'), (_, file) => {
     if (!file || styles.has(file)) scheduleReload();
   });
@@ -108,5 +116,5 @@ server.listen(port, '127.0.0.1', () => {
     });
   }
   console.log('http://127.0.0.1:' + server.address().port + '/ui.html');
-  console.log('http://127.0.0.1:' + server.address().port + '/guide.html');
+  console.log('http://127.0.0.1:' + server.address().port + '/guide/');
 });
