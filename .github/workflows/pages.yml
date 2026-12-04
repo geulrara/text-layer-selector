@@ -21,9 +21,19 @@ jobs:
           persist-credentials: false
       - name: Copy public website files
         run: |
-          install -D -m 0644 -t _site index.html history.html
+          install -D -m 0644 -t _site index.html
           install -D -m 0644 guide/index.html _site/guide/index.html
           install -m 0644 index.html _site/guide.html
+          install -D -m 0644 history/index.html _site/history/index.html
+          cat > _site/history.html <<'HTML'
+          <!doctype html>
+          <html lang="ko">
+          <meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=./history/">
+          <title>버전 히스토리</title>
+          <a href="./history/">버전 히스토리 열기</a>
+          </html>
+          HTML
           install -D -m 0644 -t _site/css css/common.css css/guide.css
           install -D -m 0644 -t _site/js js/guide.js
           install -D -m 0644 -t _site/img img/logo.svg img/logo_symbol.png

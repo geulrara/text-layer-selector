@@ -10,21 +10,21 @@ Figma에서 검색 범위를 선택하고 텍스트나 레이어 이름을 검�
 
 ## 로컬 가이드
 
-`npm run dev`를 실행한 뒤 [사용 가이드](http://127.0.0.1:5500/guide/) 또는 [버전 히스토리](http://127.0.0.1:5500/history.html)를 엽니다. Windows PowerShell에서는 `npm.cmd run dev`를 사용할 수 있습니다.
+`npm run dev`를 실행한 뒤 [사용 가이드](http://127.0.0.1:5500/guide/) 또는 [버전 히스토리](http://127.0.0.1:5500/history/)를 엽니다. Windows PowerShell에서는 `npm.cmd run dev`를 사용할 수 있습니다.
 
 ## 버전 히스토리 작성 기준
 
-- 현재 버전은 `package.json`의 `version`을 기준으로 `history.html`에 표시합니다. 버전이 바뀌면 현재 버전 표시를 갱신하고 기존 버전의 기록은 남깁니다.
+- 현재 버전은 `package.json`의 `version`을 기준으로 `history/index.html`에 표시합니다. 버전이 바뀌면 현재 버전 표시를 갱신하고 기존 버전의 기록은 남깁니다.
 - 사용자가 체감할 수 있는 기능 추가, 변경, 수정, 삭제를 기록합니다. 변경된 점을 쉬운 말로 설명하고, 사용 방법이 있다면 실제 화면에 표시되는 버튼이나 메뉴 이름으로 안내합니다.
 
 ## GitHub Pages
 
-main 브랜치에 푸시하면 GitHub Actions가 사용 가이드와 버전 히스토리를 배포합니다. [사용 가이드](https://geulrara.github.io/text-layer-selector/guide/) · [버전 히스토리](https://geulrara.github.io/text-layer-selector/history.html)
+main 브랜치에 푸시하면 GitHub Actions가 사용 가이드와 버전 히스토리를 배포합니다. [사용 가이드](https://geulrara.github.io/text-layer-selector/guide/) · [버전 히스토리](https://geulrara.github.io/text-layer-selector/history/)
 
 ## 공통 파일 구조
 
 - `manifest.json`, `code.ts`, `code.js`, `ui.html` — Figma 진입점, 소스 및 실행 파일
-- `index.html`, `guide/index.html`, `history.html` — 가이드 진입점, 사용 안내와 버전 히스토리
+- `index.html`, `guide/index.html`, `history/index.html` — 가이드 진입점, 사용 안내와 버전 히스토리
 - `css/common.css` — 공통 색상, 글꼴, 간격, 컨트롤과 모션 토큰
 - `css/guide.css`, `css/ui.css` — 공통 가이드 레이아웃과 플러그인 전용 레이아웃
 - `build.cjs`, `dev-server.cjs` — 빌드 및 자동 새로고침을 지원하는 로컬 서버
