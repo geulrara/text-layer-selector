@@ -189,7 +189,7 @@ textarea.form-control {
 .control-button--primary {
   border-color: var(--accent);
   background-color: var(--accent);
-  color: var(--ink);
+  color: #fff;
 }
 .control-button--primary:not(:disabled):hover {
   border-color: var(--accent-hover);
