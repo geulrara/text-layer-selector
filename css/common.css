@@ -5,7 +5,7 @@
   --surface: #fff;
   --soft: #f0f5fa;
   --subtle: #f7f9fc;
-  --accent: #0d99ff;
+  --accent: #1D7FC4;
   --accent-hover: color-mix(in srgb, var(--accent) 88%, white);
   --action: #1D7FC4;
   --action-hover: #075488;
@@ -47,7 +47,7 @@ input[type="checkbox"] {
     border: 1px solid var(--figma-color-border-strong, #777);
     border-radius: 4px;
     background-color: var(--figma-color-bg, var(--surface));
-    color: var(--ink);
+    color: #fff;
     cursor: pointer;
   }
 
