@@ -6,11 +6,16 @@ Figma에서 검색 범위를 선택하고 텍스트나 레이어 이름을 검�
 
 1. Figma Desktop에서 `Plugins → Development → Import plugin from manifest…`를 열고 이 폴더의 `manifest.json`을 선택합니다.
 2. UI 스타일이나 로고를 수정한 뒤 `npm run build`를 실행하면 스타일과 로고가 `ui.html`에 포함됩니다.
-3. 플러그인 로직을 수정한 경우 `npm install`과 `npx tsc -p tsconfig.json`을 실행해 `code.js`를 갱신합니다.
+3. 플러그인의 실행 로직은 `code.js`에서 관리합니다. `npm run typecheck`는 TypeScript 예제를 검사합니다.
+4. 플러그인과 내장 도움말은 Figma의 밝은 테마와 어두운 테마를 따릅니다.
 
 ## 로컬 가이드
 
 `npm run dev`를 실행한 뒤 [사용 가이드](http://127.0.0.1:5500/guide/) 또는 [버전 히스토리](http://127.0.0.1:5500/history/)를 엽니다. Windows PowerShell에서는 `npm.cmd run dev`를 사용할 수 있습니다.
+
+## 플러그인 UI
+
+Figma에서 실행되는 플러그인 화면은 `ui.html`을 기준으로 관리합니다. 버튼과 한 줄 입력칸은 공통 34px 높이를 사용합니다. 여러 줄 입력란은 내용을 편집할 공간을 유지합니다. [Figma 플러그인 UI 개발 문서](https://developers.figma.com/docs/plugins/creating-ui/)
 
 ## 버전 히스토리 작성 기준
 

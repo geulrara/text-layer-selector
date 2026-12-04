@@ -1,4 +1,4 @@
-figma.showUI(__html__, { width: 360, height: 680 });
+figma.showUI(__html__, { width: 360, height: 680, themeColors: true });
 
 let searchScope = figma.currentPage.selection.slice();
 let traversalSelection = searchScope.slice();
