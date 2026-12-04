@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - name: Copy public website files
         run: |
-          install -D -m 0644 -t _site index.html guide.html
+          install -D -m 0644 -t _site index.html guide.html history.html
           install -D -m 0644 -t _site/css css/common.css css/guide.css
           install -D -m 0644 -t _site/js js/guide.js
           install -D -m 0644 -t _site/img img/logo.svg img/logo_symbol.png
